@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Алтын Қол — handmade</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f5;--sf:#fff;--ink:#12263a;--mu:#52667a;--ac:#0e7c86;--ac2:#e3a82b;--ln:#cfdde0;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b24;--sf:#172833;--ink:#eaf2f4;--mu:#9fb3bf;--ac:#3ec1cc;--ln:#2a4150;--on:#0f1b24}}
+:root[data-theme="dark"]{--bg:#0f1b24;--sf:#172833;--ink:#eaf2f4;--mu:#9fb3bf;--ac:#3ec1cc;--ln:#2a4150;--on:#0f1b24}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.2;margin:0}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+.logo{font:700 22px Lora,serif}
+.lang button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:7px 12px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
+.lang button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.band{height:26px;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 2l11 11-11 11L2 13z' fill='none' stroke='%23e3a82b' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%23e3a82b'/%3E%3C/svg%3E") repeat-x}
+.hero{padding:44px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,52px);max-width:16ch}
+.hero p{color:var(--mu);max-width:48ch;margin:14px 0 22px}
+.btn{display:inline-block;border:0;background:var(--ac);color:var(--on);font:800 16px Manrope,sans-serif;padding:13px 22px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn.wa{background:#1fa855;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--ac2);outline-offset:2px}
+section{padding:30px 0}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;text-align:left}
+.card .ic{font-size:38px}.card b{display:block;margin:6px 0 2px}.card span{color:var(--mu);font-size:14px}
+.cons{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.cons{grid-template-columns:1fr}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.f{margin-bottom:16px}.f>label,.f>.l{display:block;font-weight:800;margin-bottom:7px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;cursor:pointer;background:var(--bg);font-size:15px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.on{border-color:var(--ac);background:var(--ac);color:var(--on);font-weight:600}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:800;font-size:18px}
+.rec{border:2px dashed var(--ac2);border-radius:16px;padding:20px;background:var(--sf)}
+.rec .r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.rec .big{font:700 34px Lora,serif;color:var(--ac);margin:4px 0 10px}
+.rec .pre{background:var(--ac2);color:#12263a;font-weight:800;border-radius:10px;padding:10px 12px;margin:12px 0}
+.mu{color:var(--mu);font-size:14px}.err{color:#d6453d;font-size:14px;min-height:20px;margin:4px 0}
+.ok{background:var(--ac);color:var(--on);padding:12px;border-radius:10px;margin-top:12px;font-weight:600}
+.prev{border-radius:16px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:16px;border:1px solid var(--ln);transition:background .3s}
+.pn{font:700 22px Lora,serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);margin-top:6px}
+.sw{width:42px;height:42px;padding:0;border-radius:50%}.sw.on{box-shadow:0 0 0 3px var(--ac2)}.sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+footer{padding:26px 0 40px;color:var(--mu);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<div class="w">
+<header>
+ <div class="logo">Алтын Қол</div>
+ <div class="lang" role="group" aria-label="Language">
+  <button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button>
+ </div>
+</header>
+
+<div class="hero">
+ <h1 data-i="h1"></h1>
+ <p data-i="sub"></p>
+ <a class="btn" href="#cons" data-i="cta"></a>
+</div>
+
+<section id="cat">
+ <h2 data-i="catT"></h2>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="cons">
+ <h2 data-i="consT"></h2>
+ <div class="cons">
+  <div class="box">
+   <div class="f"><span class="l" data-i="s1"></span><div class="opts" id="o-p"></div></div>
+   <div class="f"><span class="l" data-i="s2"></span><div class="opts" id="o-z"></div></div>
+   <div class="f"><span class="l" data-i="s3"></span><div class="opts" id="o-e"></div></div>
+   <div class="f"><span class="l" data-i="s4"></span>
+    <div class="qty"><button type="button" id="mn" aria-label="−">−</button><output id="q">1</output><button type="button" id="pl" aria-label="+">+</button></div>
+    <div class="mu" data-i="disc"></div></div>
+   <div class="f"><span class="l" data-i="sc"></span><div class="opts" id="o-c"></div></div>
+   <div class="f"><label for="nmx" data-i="sn"></label><input type="text" id="nmx" maxlength="18"></div>
+   <div class="f"><label for="pc" data-i="sp"></label><input type="text" id="pc" placeholder="ALTYN10" autocomplete="off"><div class="mu" id="pm"></div></div>
+   <div class="f"><label for="pre" data-i="s5"></label>
+    <select id="pre"><option value="30">30%</option><option value="50" selected>50%</option><option value="100">100%</option></select></div>
+   <button type="button" class="btn" id="calc" data-i="calc"></button>
+  </div>
+  <div>
+   <div class="prev" id="prev" aria-hidden="true"><div id="pi" style="font-size:56px">🕯️</div><div id="pn" class="pn"></div></div>
+   <div class="rec" id="rec" aria-live="polite">
+    <div class="mu" id="idle" data-i="idle"></div>
+    <div id="res" hidden>
+     <div class="mu" data-i="total"></div>
+     <div class="big" id="t"></div>
+     <div class="r"><span data-i="item"></span><b id="rI"></b></div>
+     <div class="r"><span data-i="dis"></span><b id="rD"></b></div>
+     <div class="pre"><span data-i="prep"></span>: <span id="rP"></span></div>
+     <div class="r"><span data-i="left"></span><b id="rL"></b></div>
+     <div class="r"><span data-i="rd"></span><b id="rR"></b></div>
+     <p class="mu" data-i="note"></p>
+     <a class="btn wa" id="wa" target="_blank" rel="noopener" data-i="order"></a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ct">
+ <h2 data-i="ctT"></h2>
+ <div class="box" style="max-width:560px">
+  <div class="f"><label for="nm" data-i="nm"></label><input type="text" id="nm" autocomplete="name"></div>
+  <div class="f"><label for="ph" data-i="ph"></label><input type="tel" id="ph" autocomplete="tel" placeholder="+7 700 000 00 00"></div>
+  <div class="f"><label for="ms" data-i="ms"></label><textarea id="ms" rows="4"></textarea></div>
+  <div class="err" id="er" role="alert"></div>
+  <button type="button" class="btn" id="send" data-i="send"></button>
+  <div class="ok" id="okm" hidden data-i="thx"></div>
+ </div>
+</section>
+
+<footer data-i="foot"></footer>
+</div>
+
+<script>
+var WA='77001234567'; // WhatsApp нөмірі / номер / number
+var PR={candle:3500,soap:2500,mug:4500,bag:9000,box:7000};
+var IC={candle:'🕯️',soap:'🧼',mug:'☕',bag:'👜',box:'🎁'};
+var SZ={1:1,2:1.4,3:1.9};
+var EX={eng:1000,orn:1500,gift:800};
+var T={
+kk:{h1:'Қолмен жасалған — тек сізге арнап',sub:'Шам, сабын, кружка, киіз сөмке және ағаш сандық. Өзіңізге ұнайтын нұсқаны таңдап, бағасын бірден біліңіз.',cta:'Тапсырыс жинау',catT:'Каталог',consT:'Жеке тапсырыс конструкторы',s1:'1. Бұйым',s2:'2. Өлшемі',s3:'3. Қосымша',s4:'4. Саны',disc:'5 дана және одан көп — 10% жеңілдік',sc:'Түсі',sn:'Ойып жазылатын есім',sp:'Промокод',pok:'Промокод қолданылды: қосымша 10% жеңілдік',pbad:'Промокод табылмады',rd:'Дайын болу күні',mc:'Түсі',mnm:'Жазу',c:{sky:'Аспан',sand:'Құм',rose:'Раушан',olive:'Зәйтүн',ink:'Түнгі'},s5:'Алдын ала төлем',calc:'Бағасын есептеу',idle:'Параметрлерді таңдап, «Бағасын есептеу» батырмасын басыңыз.',total:'Жалпы құны',item:'Бір бұйымның бағасы',dis:'Жеңілдік',prep:'Алдын ала төлем',left:'Алу кезінде төленеді',note:'Алдын ала төлем түскен соң бұйым жасала бастайды.',order:'WhatsApp арқылы тапсырыс беру',ctT:'Сұрақ немесе өтінім',nm:'Атыңыз',ph:'Телефон',ms:'Хабарлама',send:'Жіберу',thx:'Рахмет! WhatsApp ашылды — хабарламаны жіберіңіз, біз жақын арада жауап береміз.',e1:'Атыңызды жазыңыз.',e2:'Телефон нөмірін дұрыс жазыңыз (кемінде 10 сан).',e3:'Хабарлама жазыңыз.',foot:'© 2026 Алтын Қол · Алматы · Жеткізу бүкіл Қазақстан бойынша',
+ p:{candle:'Соя балауызынан шам',soap:'Сабын жиынтығы',mug:'Керамикалық кружка',bag:'Киіз сөмке',box:'Ағаш сандық'},from:'бастап',z:{1:'Кіші',2:'Орташа',3:'Үлкен'},e:{eng:'Есім ойып жазу',orn:'Ұлттық оюмен',gift:'Сыйлық қаптамасы'},m:'Сәлем! Тапсырыс бергім келеді:',mi:'Бұйым',mz:'Өлшемі',me:'Қосымша',mq:'Саны',mt:'Жалпы құны',mp:'Алдын ала төлем',mn:'Аты',mph:'Телефон',mm:'Хабарлама',no:'жоқ'},
+ru:{h1:'Сделано руками — специально для вас',sub:'Свечи, мыло, кружки, войлочные сумки и деревянные шкатулки. Выберите вариант и сразу узнайте цену.',cta:'Собрать заказ',catT:'Каталог',consT:'Конструктор индивидуального заказа',s1:'1. Изделие',s2:'2. Размер',s3:'3. Дополнительно',s4:'4. Количество',disc:'От 5 штук — скидка 10%',sc:'Цвет',sn:'Имя для гравировки',sp:'Промокод',pok:'Промокод применён: ещё 10% скидки',pbad:'Промокод не найден',rd:'Будет готово',mc:'Цвет',mnm:'Надпись',c:{sky:'Небо',sand:'Песок',rose:'Роза',olive:'Олива',ink:'Ночь'},s5:'Предоплата',calc:'Рассчитать стоимость',idle:'Выберите параметры и нажмите «Рассчитать стоимость».',total:'Общая стоимость',item:'Цена одного изделия',dis:'Скидка',prep:'Предоплата',left:'Оплата при получении',note:'После предоплаты изделие запускается в работу.',order:'Заказать через WhatsApp',ctT:'Вопрос или заявка',nm:'Ваше имя',ph:'Телефон',ms:'Сообщение',send:'Отправить',thx:'Спасибо! WhatsApp открыт — отправьте сообщение, мы скоро ответим.',e1:'Введите имя.',e2:'Введите корректный телефон (минимум 10 цифр).',e3:'Введите сообщение.',foot:'© 2026 Алтын Қол · Алматы · Доставка по всему Казахстану',
+ p:{candle:'Соевая свеча',soap:'Набор мыла',mug:'Керамическая кружка',bag:'Войлочная сумка',box:'Деревянная шкатулка'},from:'от',z:{1:'Малый',2:'Средний',3:'Большой'},e:{eng:'Гравировка имени',orn:'Национальный орнамент',gift:'Подарочная упаковка'},m:'Здравствуйте! Хочу сделать заказ:',mi:'Изделие',mz:'Размер',me:'Дополнительно',mq:'Количество',mt:'Общая стоимость',mp:'Предоплата',mn:'Имя',mph:'Телефон',mm:'Сообщение',no:'нет'},
+en:{h1:'Handmade, made just for you',sub:'Candles, soap, mugs, felt bags and wooden chests. Pick your design and see the price instantly.',cta:'Build your order',catT:'Catalog',consT:'Custom order builder',s1:'1. Item',s2:'2. Size',s3:'3. Extras',s4:'4. Quantity',disc:'5 or more — 10% off',sc:'Color',sn:'Name to engrave',sp:'Promo code',pok:'Promo applied: extra 10% off',pbad:'Promo code not found',rd:'Ready by',mc:'Color',mnm:'Engraving',c:{sky:'Sky',sand:'Sand',rose:'Rose',olive:'Olive',ink:'Night'},s5:'Prepayment',calc:'Calculate price',idle:'Choose your options and press “Calculate price”.',total:'Total price',item:'Price per item',dis:'Discount',prep:'Prepayment',left:'Pay on delivery',note:'We start making your item once the prepayment arrives.',order:'Order via WhatsApp',ctT:'Question or request',nm:'Your name',ph:'Phone',ms:'Message',send:'Send',thx:'Thank you! WhatsApp is open — send the message and we will reply soon.',e1:'Please enter your name.',e2:'Please enter a valid phone number (at least 10 digits).',e3:'Please enter a message.',foot:'© 2026 Altyn Qol · Almaty · Delivery across Kazakhstan',
+ p:{candle:'Soy candle',soap:'Soap set',mug:'Ceramic mug',bag:'Felt bag',box:'Wooden chest'},from:'from',z:{1:'Small',2:'Medium',3:'Large'},e:{eng:'Name engraving',orn:'Traditional ornament',gift:'Gift wrapping'},m:'Hello! I would like to order:',mi:'Item',mz:'Size',me:'Extras',mq:'Quantity',mt:'Total',mp:'Prepayment',mn:'Name',mph:'Phone',mm:'Message',no:'none'}
+};
+var L='kk',S={p:'candle',z:1,ex:{},q:1,c:'sky',n:''};
+var CL={sky:'#5bb7c4',sand:'#d8b98a',rose:'#d9818c',olive:'#8a9a5b',ink:'#3b4a6b'};
+function prev(){var e=S.n&&S.ex.eng;$('prev').style.background=CL[S.c];$('pi').textContent=IC[S.p];$('pi').style.fontSize=(56+(S.z-1)*28)+'px';$('pn').textContent=e?S.n:'';$('pn').style.display=e?'block':'none'}
+function $(i){return document.getElementById(i)}
+function fm(n){return Math.round(n).toLocaleString('ru-RU')+' ₸'}
+try{var sv=localStorage.getItem('lang');if(sv&&T[sv])L=sv}catch(e){}
+
+function opt(group,val,txt,on,type){
+ return '<label class="opt'+(on?' on':'')+'"><input type="'+type+'" name="'+group+'" value="'+val+'"'+(on?' checked':'')+'>'+txt+'</label>';
+}
+function build(){
+ var t=T[L],h='',k;
+ for(k in PR)h+=opt('p',k,IC[k]+' '+t.p[k],S.p===k,'radio');
+ $('o-p').innerHTML=h;h='';
+ for(k in SZ)h+=opt('z',k,t.z[k],+k===S.z,'radio');
+ $('o-z').innerHTML=h;h='';
+ for(k in EX)h+=opt('e',k,t.e[k]+' (+'+fm(EX[k])+')',!!S.ex[k],'checkbox');
+ $('o-e').innerHTML=h;h='';
+ for(k in CL)h+='<label class="opt sw'+(S.c===k?' on':'')+'" title="'+t.c[k]+'" style="background:'+CL[k]+'"><input type="radio" name="c" value="'+k+'"'+(S.c===k?' checked':'')+'><span class="sr">'+t.c[k]+'</span></label>';
+ $('o-c').innerHTML=h;prev();
+ var g='';
+ for(k in PR)g+='<div class="card"><div class="ic">'+IC[k]+'</div><b>'+t.p[k]+'</b><span>'+t.from+' '+fm(PR[k])+'</span></div>';
+ $('grid').innerHTML=g;
+}
+function apply(){
+ var t=T[L];
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t[e.dataset.i]});
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
+ $('mn').setAttribute('aria-label','−');
+ build();
+ if(!$('res').hidden)calc();
+}
+function price(){
+ var ex=0,k;for(k in S.ex)if(S.ex[k])ex+=EX[k];
+ var one=PR[S.p]*SZ[S.z]+ex,sub=one*S.q,d=S.q>=5?sub*0.1:0,pv=$('pc').value.trim().toUpperCase()==='ALTYN10';if(pv)d+=(sub-d)*0.1;var tot=sub-d;
+ return {one:one,d:d,tot:tot,pv:pv,pre:tot*(+$('pre').value)/100};
+}
+var last=null;
+function calc(){
+ var r=price();last=r;
+ $('t').textContent=fm(r.tot);$('rI').textContent=fm(r.one);
+ $('rD').textContent=r.d?'−'+fm(r.d):'—';
+ $('rP').textContent=fm(r.pre)+' ('+$('pre').value+'%)';
+ $('rL').textContent=fm(r.tot-r.pre);
+ var dd=3+(S.z-1)+(S.ex.orn?2:0)+Math.ceil(S.q/5),dt=new Date();dt.setDate(dt.getDate()+dd);
+ $('rR').textContent=dt.toLocaleDateString({kk:'kk-KZ',ru:'ru-RU',en:'en-GB'}[L],{day:'numeric',month:'long'});
+ $('pm').textContent=$('pc').value.trim()?(r.pv?T[L].pok:T[L].pbad):'';
+ var t=T[L],ex=[],k;for(k in S.ex)if(S.ex[k])ex.push(t.e[k]);
+ var m=t.m+'\n'+t.mi+': '+t.p[S.p]+'\n'+t.mz+': '+t.z[S.z]+'\n'+t.me+': '+(ex.join(', ')||t.no)+'\n'+t.mq+': '+S.q+'\n'+t.mt+': '+fm(r.tot)+'\n'+t.mp+': '+fm(r.pre)+'\n'+t.mc+': '+t.c[S.c]+(S.ex.eng&&S.n?'\n'+t.mnm+': '+S.n:'')+'\n'+t.rd+': '+$('rR').textContent;
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+ $('res').hidden=false;$('idle').hidden=true;
+}
+function stale(){$('res').hidden=true;$('idle').hidden=false;$('pm').textContent=''}
+
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){
+ L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}apply()}});
+$('o-p').onchange=function(e){S.p=e.target.value;build();stale()};
+$('o-z').onchange=function(e){S.z=+e.target.value;build();stale()};
+$('o-e').onchange=function(e){S.ex[e.target.value]=e.target.checked;build();stale()};
+$('pre').onchange=stale;
+$('pc').oninput=stale;
+$('o-c').onchange=function(e){S.c=e.target.value;build();stale()};
+$('nmx').oninput=function(){S.n=this.value;if(S.n&&!S.ex.eng){S.ex.eng=true;build()}prev();stale()};
+$('mn').onclick=function(){if(S.q>1){S.q--;$('q').textContent=S.q;stale()}};
+$('pl').onclick=function(){if(S.q<99){S.q++;$('q').textContent=S.q;stale()}};
+$('calc').onclick=calc;
+
+$('send').onclick=function(){
+ var t=T[L],n=$('nm').value.trim(),p=$('ph').value.trim(),m=$('ms').value.trim();
+ $('okm').hidden=true;
+ if(!n){$('er').textContent=t.e1;$('nm').focus();return}
+ if(p.replace(/\D/g,'').length<10){$('er').textContent=t.e2;$('ph').focus();return}
+ if(!m){$('er').textContent=t.e3;$('ms').focus();return}
+ $('er').textContent='';
+ var txt=t.mn+': '+n+'\n'+t.mph+': '+p+'\n'+t.mm+': '+m;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+ $('okm').hidden=false;$('nm').value=$('ph').value=$('ms').value='';
+};
+apply();
+</script>
+</body>
+</html>
